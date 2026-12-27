@@ -6,18 +6,6 @@ Build a spellbook, discover eligible spells, manage preparation, and save spell 
 
 **Status: experimental v0.1.0.** Designed for Foundry VTT 14 and the A5E game system (`a5e`). Initial live-world playtesting was successful, but broad compatibility testing across A5E versions, classes, archetypes, and other modules is still needed. Back up your world and try it on a duplicated character first.
 
-<!-- SCREENSHOTS: Once your screenshots are in the screenshots/ folder, remove
-     these comment markers and use the following Markdown.
-
-## Screenshots
-
-![Spell Manager showing class, spellbook, counters, and filtered spell catalogue](screenshots/spell-manager.png)
-
-![A character's existing spellbook with preparation and archive controls](screenshots/spellbook.png)
-
-![Saved preparation loadouts](screenshots/loadouts.png)
-
--->
 
 ## Features
 
