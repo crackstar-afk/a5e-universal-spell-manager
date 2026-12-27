@@ -1,0 +1,46 @@
+name: Prepare Foundry release
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: prepare-foundry-release
+  cancel-in-progress: false
+jobs:
+  release-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out selected revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run tests
+        run: |
+          node --input-type=module --check < register.js
+          node --check scripts/engine.mjs
+          node --check scripts/manager.mjs
+          node --test tests/manager.test.mjs
+      - name: Generate manifest, module ZIP and release notes
+        run: python3 tools/build_release.py
+      - name: Prepare a draft release for maintainer review
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$(python3 -c 'import json; print(json.load(open("dist/module.json"))["version"])')"
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::Release $tag already exists. Review the existing draft, or increment module.json version for the next release."
+            exit 1
+          fi
+          gh release create "$tag" dist/module.json dist/module.zip \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "$tag — Experimental" \
+            --notes-file dist/release-notes.md \
+            --draft
+          printf 'Draft release %s created. Review assets under Releases, then publish manually as latest.\n' "$tag" >> "$GITHUB_STEP_SUMMARY"
