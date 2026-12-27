@@ -1,0 +1,33 @@
+{
+  "id": "a5e-universal-spell-manager",
+  "title": "A5E Universal Spell Manager",
+  "description": "Experimental, class-agnostic spell discovery, spellbook management, preparation, and loadouts for Level Up: Advanced 5E.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "a5e",
+        "type": "system",
+        "compatibility": {}
+      }
+    ]
+  },
+  "esmodules": [
+    "register.js"
+  ],
+  "styles": [
+    "scripts/manager.css"
+  ],
+  "authors": [
+    {
+      "name": "A5E Universal Spell Manager contributors"
+    }
+  ],
+  "license": "LICENSE",
+  "readme": "README.md",
+  "changelog": "CHANGELOG.md"
+}
